@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Vitanza — Staff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#241a10; --muted:#84735e; --muted2:#b3a189;
+  --gold:#b98a3e; --gold2:#c8a15a; --goldlight:#dcbd82; --creamgold:#ecd3a0;
+  --line:rgba(156,122,62,.22); --card:#ffffff; --green:#1f9d63; --red:#bf4230;
+  --espresso:#1a120b; --espresso2:#2b1d12;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+button{transition:transform .16s ease,box-shadow .25s ease,background .25s ease}
+button:active{transform:scale(.96)}
+body{font-family:'Manrope',system-ui,sans-serif;background:#eadfc9;color:var(--ink)}
+.app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#fbf6ec,#f6efe0);position:relative;box-shadow:0 0 60px rgba(74,52,20,.18)}
+.status{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 4px;font-size:12px;font-weight:800}
+.status .brandmark{font-family:'Playfair Display',serif;font-weight:600;font-size:13px;letter-spacing:.24em;color:var(--gold)}
+main{padding:6px 20px 140px}
+.screen{display:none}
+.screen.active{display:block;animation:up .28s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.35)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes shineSweep{0%,55%{transform:translateX(-240%) skewX(-18deg)}85%,100%{transform:translateX(360%) skewX(-18deg)}}
+@keyframes freshPulse{50%{box-shadow:0 0 0 8px rgba(224,108,90,.18),0 12px 28px rgba(90,65,30,.1)}}
+.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.title{font-family:'Playfair Display',serif;font-size:29px;font-weight:600;line-height:1.18;margin-top:8px}
+.title em{font-style:italic;color:var(--gold)}
+.muted{color:var(--muted)}
+.rowhead{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.tag{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--gold);border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:999px;text-transform:uppercase}
+.panel{background:var(--card);border:1px solid rgba(156,122,62,.16);border-radius:26px;padding:20px;margin-top:14px;box-shadow:0 12px 28px rgba(90,65,30,.07);animation:rise .55s .04s cubic-bezier(.22,1,.36,1) both}
+.panel h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:600}
+/* ---------- LOGIN ---------- */
+.loginwrap{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:34px 26px 60px}
+.logoRing{width:84px;height:84px;margin:0 auto 20px;border-radius:50%;border:1.5px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:42px;font-weight:600;color:var(--gold);background:radial-gradient(circle at 35% 30%,#fffdf8,#f6efe0);box-shadow:inset 0 0 0 5px #fbf6ec,inset 0 0 0 6.5px rgba(200,161,90,.5),0 16px 32px rgba(90,65,30,.16)}
+.loginwrap h1{font-family:'Playfair Display',serif;font-size:34px;font-weight:600;text-align:center;line-height:1.15;margin-top:8px}
+.loginwrap h1 em{color:var(--gold)}
+.loginwrap .lead{font-size:13px;color:var(--muted);text-align:center;line-height:1.65;margin:12px auto 4px;max-width:300px}
+.field{margin-top:18px}
+.field label{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);font-weight:800;margin-bottom:8px}
+.field input{width:100%;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.55));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.85);border-radius:16px;color:var(--ink);font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.06em;padding:16px 18px;outline:none;box-shadow:inset 0 1px 0 #fff,0 8px 20px rgba(90,65,30,.1)}
+.field input:focus{border-color:var(--gold2)}
+.pinInput{text-align:center;font-size:24px!important;letter-spacing:.5em!important}
+.demoNote{font-size:11.5px;color:var(--muted2);text-align:center;line-height:1.6;margin-top:14px;background:#faf1dd;border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.secureRow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2)}
+/* ---------- BUTTONS (glass) ---------- */
+.bigbtn{width:100%;margin-top:16px;border:1px solid rgba(255,255,255,.6);cursor:pointer;font-family:inherit;background:linear-gradient(135deg,rgba(228,200,144,.95),rgba(185,138,62,.88));backdrop-filter:blur(10px) saturate(1.6);-webkit-backdrop-filter:blur(10px) saturate(1.6);color:#fff;text-shadow:0 1px 3px rgba(90,58,10,.35);font-weight:800;font-size:14px;letter-spacing:.02em;padding:17px;border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(90,58,10,.22),0 16px 32px rgba(185,138,62,.4)}
+.bigbtn:active{transform:scale(.98)}
+.actionbtn{width:100%;margin-top:13px;border:1px solid rgba(255,255,255,.6);cursor:pointer;font-family:inherit;background:linear-gradient(135deg,rgba(228,200,144,.95),rgba(185,138,62,.88));backdrop-filter:blur(10px) saturate(1.6);-webkit-backdrop-filter:blur(10px) saturate(1.6);color:#fff;text-shadow:0 1px 3px rgba(90,58,10,.35);font-weight:800;font-size:13.5px;padding:15px;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 12px 26px rgba(185,138,62,.35)}
+.actionbtn.green{background:linear-gradient(135deg,rgba(74,214,141,.9),rgba(31,168,85,.85));box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 26px rgba(31,168,85,.35)}
+.logoutbtn{background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.35));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.8);color:var(--gold);font-family:inherit;font-weight:800;font-size:11px;letter-spacing:.08em;padding:10px 15px;border-radius:999px;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 6px 14px rgba(90,65,30,.12)}
+.demobtn{width:100%;margin-top:14px;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(250,241,221,.42));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px dashed var(--gold2);color:var(--gold);font-family:inherit;font-weight:800;font-size:13px;padding:16px;border-radius:18px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 18px rgba(90,65,30,.1)}
+.bigbtn,.actionbtn{position:relative;overflow:hidden}
+.bigbtn::after,.actionbtn::after{content:'';position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-240%) skewX(-18deg);transition:transform .65s ease;pointer-events:none}
+.bigbtn:active::after,.actionbtn:active::after{transform:translateX(360%) skewX(-18deg)}
+.bigbtn::after{animation:shineSweep 4.8s ease-in-out infinite}
+/* ---------- ORDER CARDS ---------- */
+.statstrip{display:flex;gap:12px;margin-top:16px}
+.statbox{flex:1;background:var(--card);border:1px solid rgba(156,122,62,.16);border-radius:20px;padding:15px 17px;box-shadow:0 10px 24px rgba(90,65,30,.07);animation:rise .5s cubic-bezier(.22,1,.36,1) both}
+.statbox .sl{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);font-weight:800}
+.statbox .sv{font-family:'Playfair Display',serif;font-size:25px;font-weight:600;margin-top:4px}
+.ordercard{background:var(--card);border:1px solid rgba(156,122,62,.18);border-radius:26px;padding:18px;margin-top:13px;box-shadow:0 12px 28px rgba(90,65,30,.08);animation:rise .5s cubic-bezier(.22,1,.36,1) both}
+.ordercard.fresh{border-color:rgba(224,108,90,.6);animation:rise .5s both,freshPulse 1.4s ease-in-out 2}
+.ordercard.ready{opacity:.78;border-left:7px solid var(--green)}
+.orderhead{display:flex;justify-content:space-between;align-items:center}
+.orderhead .tbl{font-family:'Playfair Display',serif;font-size:22px;font-weight:600}
+.orderhead .tbl em{color:var(--gold)}
+.stchip{font-size:9.5px;font-weight:800;letter-spacing:.12em;padding:7px 11px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.stchip.naya{color:#bf4230;background:rgba(224,108,90,.13);border:1px solid rgba(224,108,90,.4)}
+.stchip.ban{color:#8a6a24;background:rgba(200,161,90,.16);border:1px solid rgba(200,161,90,.45)}
+.stchip.ready{color:#157347;background:rgba(31,157,99,.13);border:1px solid rgba(31,157,99,.4)}
+.oitem{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(156,122,62,.25);font-size:13.5px}
+.oitem:last-of-type{border-bottom:none}
+.oitem .oq{color:var(--muted2);font-weight:800;font-size:11px}
+.ordermeta{display:flex;justify-content:space-between;align-items:baseline;margin-top:11px}
+.ordermeta .who{font-size:12px;color:var(--muted);font-weight:700}
+.ordermeta .amt{font-family:'Playfair Display',serif;font-size:19px;font-weight:700}
+.readyline{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:12.5px;font-weight:800;color:#157347;background:rgba(31,157,99,.1);border:1px solid rgba(31,157,99,.3);border-radius:13px;padding:11px 13px}
+/* ---------- STAMP ---------- */
+.scircles{display:flex;gap:10px;margin:18px 0 8px}
+.scirc{flex:1;aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(185,138,62,.55);display:flex;align-items:center;justify-content:center;color:rgba(185,138,62,.7);font-size:15px;background:#fffdf8}
+.scirc.filled{border-style:solid;border-color:#d9b878;background:radial-gradient(circle at 35% 30%,#f7e8c4,#c8a15a 62%,#8f6f35);color:#2b1e0c;font-weight:800;box-shadow:0 8px 18px rgba(185,138,62,.35),inset 0 0 0 3px rgba(255,255,255,.35);animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.scirc.freeslot{font-size:9px;font-weight:800;color:var(--gold);text-align:center;line-height:1.35}
+.scirc.freeslot.ready{background:linear-gradient(120deg,#dcbd82,#b98a3e);color:#fff;border-style:solid}
+.custname{font-family:'Playfair Display',serif;font-size:22px;font-weight:600}
+.custphone{font-size:12px;color:var(--muted);margin-top:3px;font-weight:700}
+.rewardready{margin-top:12px;text-align:center;font-weight:800;font-size:13px;color:#157347;background:rgba(31,157,99,.12);border:1px solid rgba(31,157,99,.4);border-radius:14px;padding:13px}
+.syncnote{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.65;margin-top:16px;background:#fff;border:1px dashed var(--gold2);border-radius:16px;padding:13px 16px}
+/* ---------- NAV ---------- */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(402px,calc(100% - 28px));z-index:30;background:linear-gradient(140deg,rgba(46,32,18,.88),rgba(29,19,11,.84));backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(236,211,160,.3);border-radius:28px;padding:8px;display:flex;box-shadow:0 22px 44px rgba(29,19,11,.45)}
+.navbtn{flex:1;background:none;border:none;cursor:pointer;font-family:inherit;color:#8a7963;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.06em;transition:.2s;position:relative}
+.navbtn svg{width:20px;height:20px}
+.navbtn.on{color:var(--creamgold);background:linear-gradient(135deg,rgba(220,189,130,.28),rgba(185,138,62,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(236,211,160,.16)}
+.navbtn .dot{position:absolute;top:5px;right:calc(50% - 16px);width:7px;height:7px;border-radius:50%;background:#ff7a5c;display:none}
+.navbtn.alert .dot{display:block}
+/* ---------- TOAST ---------- */
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-14px);z-index:60;background:var(--espresso);color:#f7efdd;border:1px solid rgba(236,211,160,.4);border-radius:18px;padding:14px 19px;font-size:13px;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:0 18px 38px rgba(29,19,11,.45);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.34,1.4,.64,1),opacity .3s ease;max-width:88vw;width:max-content}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .tick{width:22px;height:22px;flex:none;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---------- VITANZA UNIFIED THEME ---------- */
+:root{
+  --ink:#16281B; --muted:#5F7261; --muted2:#93A58F;
+  --gold:#A8842A; --gold2:#C9A227; --goldlight:#E3C877; --creamgold:#F0DDA6;
+  --line:rgba(46,92,58,.28); --card:#FFFFFF;
+  --espresso:#0E2A1B; --espresso2:#17402A;
+}
+body{background:radial-gradient(900px 500px at 15% -10%,rgba(201,162,39,.18),transparent 60%),radial-gradient(700px 500px at 110% 110%,rgba(30,77,51,.16),transparent 60%),#DCE8D4}
+.app{background:radial-gradient(circle at 88% -5%,rgba(30,77,51,.14),transparent 42%),radial-gradient(circle at -12% 32%,rgba(201,162,39,.10),transparent 38%),linear-gradient(180deg,#FBF8EF,#EEF3E4);box-shadow:0 0 60px rgba(14,42,27,.25)}
+.panel,.kpi,.ordercard{background:linear-gradient(150deg,#FFFFFF,#F4F7EC);border-color:rgba(46,92,58,.24)}
+nav{background:linear-gradient(140deg,rgba(20,48,32,.93),rgba(14,42,27,.9));border-color:rgba(227,200,119,.42)}
+.cartbar{background:linear-gradient(140deg,rgba(20,48,32,.93),rgba(14,42,27,.9))}
+.eyebrow{color:#8A6D1F}
+.title em{color:#A8842A}
+.stampcard{border-color:rgba(227,200,119,.55);background:radial-gradient(400px 210px at 88% -24%,rgba(240,221,166,.4),transparent 62%),linear-gradient(155deg,#1B4530,#0B1F13 72%)}
+.leaf-decor{position:absolute;pointer-events:none;z-index:1}
+.leaf-decor svg{display:block;width:100%;height:100%}
+@keyframes sway{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(5deg) translateY(-8px)}}
+.sway1{animation:sway 6s ease-in-out infinite}
+.sway2{animation:sway 7.5s ease-in-out infinite;animation-delay:.8s}
+.sway3{animation:sway 8.5s ease-in-out infinite;animation-delay:1.6s}
+.leafline{display:flex;align-items:center;gap:10px;justify-content:center;margin:16px 0 2px}
+.leafline span{height:1px;width:76px;background:var(--gold2);display:block}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= LOGIN ================= -->
+  <div id="loginScreen">
+    <div class="loginwrap">
+      <div class="logoRing">G</div>
+      <div class="eyebrow" style="text-align:center">Cafe Vitanza · Staff Only</div>
+      <h1>Counter<br><em>Staff Login</em></h1>
+      <p class="lead">Naye orders banana aur customer ko stamp dena — ye wala hissa sirf staff ke liye hai. Kamai aur report ismein nahi dikhti.</p>
+      <div class="field">
+        <label>Your Name (Optional)</label>
+        <input id="staffName" type="text" placeholder="e.g. Rahul" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>Staff PIN</label>
+        <input id="staffPin" class="pinInput" type="text" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+      </div>
+      <button class="bigbtn" id="loginBtn">Login Karo →</button>
+      <p class="demoNote">Demo mode: PIN mein <b>koi bhi 4 number</b> daal do (jaise 1234).<br>Asli cafe mein manager har staff ko alag PIN dega.</p>
+      <div class="secureRow">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Sirf Staff ke liye · Owner ka hisaab nahi dikhega
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STAFF APP ================= -->
+  <div id="staffApp" style="display:none">
+    <div class="status"><span id="clock">9:41</span><span class="brandmark">CAFE VITANZA</span><span>5G ▂▄▅</span></div>
+    <main>
+      <section class="screen active" id="screen-orders">
+        <div class="rowhead">
+          <span class="eyebrow">Counter Staff</span>
+          <button class="logoutbtn" id="logoutBtn" type="button">LOGOUT</button>
+        </div>
+        <h2 class="title">Aaj ke <em>Orders</em></h2>
+        <p class="muted" id="staffLine" style="font-size:12px;font-weight:700;margin-top:5px"></p>
+        <div class="leafline"><span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="#2e7d46"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/></svg><span></span></div>
+        <div class="statstrip">
+          <div class="statbox"><div class="sl">Pending Orders</div><div class="sv" id="pendingCount">0</div></div>
+          <div class="statbox"><div class="sl">Aaj Serve Kiye</div><div class="sv" id="servedCount">0</div></div>
+        </div>
+        <div id="orderList"></div>
+        <button class="demobtn" id="demoOrderBtn" type="button">+ Naya Order Aaya (Demo) — Customer ne order kiya</button>
+        <p class="syncnote">Demo note: abhi ye orders demo data hain. Asli system mein customer site se order seedha yahan ayega — dono ek hi database se judenge.</p>
+      </section>
+
+      <section class="screen" id="screen-stamps">
+        <div class="rowhead">
+          <span class="eyebrow">Stamp Do</span>
+          <span class="tag">1 Tap = 1 Stamp</span>
+        </div>
+        <h2 class="title">Customer ko<br><em>Stamp Do</em></h2>
+        <p class="muted" style="font-size:12.5px;line-height:1.6;margin-top:9px">Bill banate time customer ka number daalo, uska stamp card khulega. **Stamp Do** dabao — 1 stamp jud jayega. 5 stamp par FREE coffee ka reward ready ho jata hai.</p>
+        <div class="field">
+          <label>Customer Mobile Number</label>
+          <input id="stampPhone" type="tel" inputmode="numeric" placeholder="98765 43210" autocomplete="off">
+        </div>
+        <button class="bigbtn" id="findBtn">Customer Card Dekho →</button>
+        <p class="demoNote">Demo numbers try karo:<br><b>9876543210</b> (Aarav · 4 stamps) · <b>9812345678</b> (Priya · 2 stamps) · <b>9900112233</b> (Sneha · 4 stamps)</p>
+
+        <div class="panel" id="stampResult" style="display:none">
+          <div class="custname" id="stampCustName">—</div>
+          <div class="custphone" id="stampCustPhone">—</div>
+          <div class="scircles" id="stampCircles"></div>
+          <p class="muted" id="stampCustNote" style="font-size:12.5px"></p>
+          <div class="rewardready" id="rewardReadyBox" style="display:none">REWARD READY — FREE Vitanza Special Coffee claim karo (Code: VITANZA5)</div>
+          <button class="actionbtn" id="giveStampBtn" type="button">Stamp Do +1</button>
+        </div>
+      </section>
+    </main>
+
+    <nav>
+      <button class="navbtn on" data-screen="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.8 2.8 0 0 1 0 5.6H17M7.5 2.5c0 1-1 1.3-1 2.3M11.5 2.5c0 1-1 1.3-1 2.3"/></svg>Orders<span class="dot" id="ordersDot"></span></button>
+      <button class="navbtn" data-screen="stamps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M9.5 13.5 8 21h8l-1.5-7.5M10 9l1.7 1.7L15.5 7"/></svg>Stamp Do</button>
+    </nav>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="tick">✓</span><span id="toastText"></span></div>
+
+<script>
+function $(id){return document.getElementById(id)}
+function inr(n){return '₹'+n.toLocaleString('en-IN')}
+var toastTimer;
+function toast(msg){$('toastText').textContent=msg;$('toast').className='toast show';clearTimeout(toastTimer);toastTimer=setTimeout(function(){$('toast').className='toast'},3200)}
+function tickClock(){var d=new Date(),h=d.getHours()%12;if(h===0)h=12;var c=$('clock');if(c)c.textContent=h+':'+('0'+d.getMinutes()).slice(-2)}
+tickClock();setInterval(tickClock,30000);
+
+/* ---------- LOGIN ---------- */
+function isLoggedIn(){try{return sessionStorage.getItem('aurelStaff')==='1'}catch(e){return false}}
+function setLogged(v){try{if(v){sessionStorage.setItem('aurelStaff','1')}else{sessionStorage.removeItem('aurelStaff')}}catch(e){}}
+function getStaffName(){try{return sessionStorage.getItem('aurelStaffName')||''}catch(e){return ''}}
+function showApp(){
+ $('loginScreen').style.display='none';
+ $('staffApp').style.display='block';
+ var n=getStaffName();
+ $('staffLine').textContent='Counter Staff'+(n?' · '+n:'')+' · Cafe Vitanza';
+ go('orders');
+}
+$('loginBtn').addEventListener('click',function(){
+ var pin=$('staffPin').value.replace(/\D/g,'');
+ if(pin.length!==4){toast('4 number ka PIN daalo. Demo ke liye koi bhi 4 number chalega.');return}
+ var name=$('staffName').value.trim();
+ try{sessionStorage.setItem('aurelStaffName',name)}catch(e){}
+ setLogged(true);
+ toast('Login ho gaya. Welcome! Naye orders dekho.');
+ showApp();
+});
+$('staffPin').addEventListener('keydown',function(e){if(e.key==='Enter')$('loginBtn').click()});
+$('logoutBtn').addEventListener('click',function(){
+ setLogged(false);
+ toast('Logout ho gaya. Phir milenge!');
+ location.reload();
+});
+
+/* ---------- NAV ---------- */
+function go(screen){
+ var screens=document.querySelectorAll('.screen');for(var i=0;i<screens.length;i++)screens[i].className='screen';
+ $('screen-'+screen).className='screen active';
+ var btns=document.querySelectorAll('.navbtn');for(var j=0;j<btns.length;j++){btns[j].classList.toggle('on',btns[j].dataset.screen===screen)}
+ window.scrollTo(0,0);
+}
+var navBtns=document.querySelectorAll('.navbtn');
+for(var i=0;i<navBtns.length;i++){navBtns[i].addEventListener('click',function(){go(this.dataset.screen)})}
+
+/* ---------- ORDERS ---------- */
+var orders=[
+ {id:1,name:'Aarav Mehta',table:7,items:[['Vitanza Special Coffee',1],['Cappuccino',1]],amt:460,ago:'Abhi-abhi',status:'naya',fresh:true},
+ {id:2,name:'Ananya Gupta',table:2,items:[['Iced Latte',1]],amt:280,ago:'2 min pehle',status:'naya',fresh:false},
+ {id:3,name:'Vihaan Patel',table:5,items:[['Vitanza Special Coffee',2]],amt:480,ago:'6 min pehle',status:'ban',fresh:false},
+ {id:4,name:'Meera Joshi',table:9,items:[['Paneer Tikka Sandwich',1]],amt:350,ago:'11 min pehle',status:'ready',fresh:false}
+];
+var served=1, nextId=5, poolIdx=0;
+var POOL=[
+ {name:'Kabir Singh',table:12,items:[['Mint Fresh Cooler',1],['Masala Sandwich',1]],amt:500},
+ {name:'Sneha Iyer',table:4,items:[['Choco Lava Cake',1]],amt:300},
+ {name:'Rahul Verma',table:15,items:[['Iced Latte',2]],amt:560},
+ {name:'Priya Sharma',table:1,items:[['Mint Fresh Cooler',1]],amt:340}
+];
+function statusChip(s){
+ if(s==='naya')return '<span class="stchip naya">Naya Order</span>';
+ if(s==='ban')return '<span class="stchip ban">Ban Raha Hai</span>';
+ return '<span class="stchip ready">Ready ✓</span>';
+}
+function renderOrders(){
+ var pending=0;
+ orders.forEach(function(o){if(o.status!=='ready')pending++});
+ $('pendingCount').textContent=pending;
+ $('servedCount').textContent=served;
+ $('ordersDot').style.display=pending>0?'block':'none';
+ var sorted=orders.slice().sort(function(a,b){
+  var rank={naya:0,ban:1,ready:2};
+  return rank[a.status]-rank[b.status];
+ });
+ $('orderList').innerHTML=sorted.map(function(o){
+  var items=o.items.map(function(it){return '<div class="oitem"><div>'+it[0]+' <span class="oq">× '+it[1]+'</span></div></div>'}).join('');
+  var action='';
+  if(o.status==='naya'){action='<button class="actionbtn" type="button" data-start="'+o.id+'">Banana Shuru Karo →</button>'}
+  else if(o.status==='ban'){action='<button class="actionbtn green" type="button" data-ready="'+o.id+'">Order Ready Karo ✓</button>'}
+  else{action='<div class="readyline">✓ Order ready hai — Table '+o.table+' ko bata do, serve kar do.</div>'}
+  return '<div class="ordercard'+(o.fresh?' fresh':'')+(o.status==='ready'?' ready':'')+'">'
+   +'<div class="orderhead"><div class="tbl">Table <em>'+o.table+'</em></div>'+statusChip(o.status)+'</div>'
+   +'<div style="margin-top:8px">'+items+'</div>'
+   +'<div class="ordermeta"><div class="who">'+o.name+' · '+o.ago+'</div><div class="amt">'+inr(o.amt)+'</div></div>'
+   +action+'</div>';
+ }).join('');
+ orders.forEach(function(o){o.fresh=false});
+}
+$('orderList').addEventListener('click',function(e){
+ var start=e.target.closest('[data-start]'), ready=e.target.closest('[data-ready]');
+ if(start){
+  var o=orders.find(function(x){return x.id==start.dataset.start});
+  if(o){o.status='ban';renderOrders();toast('Table '+o.table+' ka order banana shuru ho gaya.')}
+ }else if(ready){
+  var o2=orders.find(function(x){return x.id==ready.dataset.ready});
+  if(o2){o2.status='ready';served++;renderOrders();toast('Order ready! Table '+o2.table+' ko bata do.')}
+ }
+});
+$('demoOrderBtn').addEventListener('click',function(){
+ var p=POOL[poolIdx%POOL.length];poolIdx++;
+ orders.unshift({id:nextId++,name:p.name,table:p.table,items:p.items,amt:p.amt,ago:'Abhi-abhi',status:'naya',fresh:true});
+ renderOrders();
+ toast('Naya order aaya! Table '+p.table+' — '+p.name);
+ window.scrollTo(0,0);
+});
+
+/* ---------- STAMP DO ---------- */
+var STAMP_DB={
+ '9876543210':{name:'Aarav Mehta',stamps:4},
+ '9812345678':{name:'Priya Sharma',stamps:2},
+ '9900112233':{name:'Sneha Iyer',stamps:4}
+};
+var currentCust=null;
+function renderStampCust(){
+ if(!currentCust)return;
+ $('stampResult').style.display='block';
+ $('stampCustName').textContent=currentCust.name;
+ $('stampCustPhone').textContent='+91 '+currentCust.phone;
+ var html='';
+ for(var i=0;i<4;i++){html+='<div class="scirc'+(i<currentCust.stamps?' filled':'')+'">'+(i<currentCust.stamps?'✓':'')+'</div>'}
+ html+='<div class="scirc freeslot'+(currentCust.stamps>=5?' ready':'')+'">5TH<br>FREE</div>';
+ $('stampCircles').innerHTML=html;
+ if(currentCust.stamps>=5){
+  $('stampCustNote').textContent='5 stamps complete! Reward ready hai.';
+  $('rewardReadyBox').style.display='block';
+  $('giveStampBtn').textContent='Reward Ready Hai ✓';
+ }else{
+  var left=5-currentCust.stamps;
+  $('stampCustNote').textContent=left===1?'Bas ek aur stamp — phir FREE coffee!':left+' stamp aur do, FREE coffee milegi.';
+  $('rewardReadyBox').style.display='none';
+  $('giveStampBtn').textContent='Stamp Do +1';
+ }
+}
+$('findBtn').addEventListener('click',function(){
+ var digits=$('stampPhone').value.replace(/\D/g,'');
+ if(digits.length<10){toast('Sahi mobile number daalo — customer ka card usi se khulega.');return}
+ var key=digits.slice(-10);
+ if(!STAMP_DB[key]){STAMP_DB[key]={name:'Naya Customer',stamps:0}}
+ currentCust=STAMP_DB[key];
+ currentCust.phone=key;
+ renderStampCust();
+ toast(currentCust.name+' ka card khul gaya — abhi '+currentCust.stamps+'/5 stamps.');
+});
+$('stampPhone').addEventListener('keydown',function(e){if(e.key==='Enter')$('findBtn').click()});
+$('giveStampBtn').addEventListener('click',function(){
+ if(!currentCust)return;
+ if(currentCust.stamps>=5){toast('Reward pehle se ready hai — counter par FREE coffee do (Code: VITANZA5).');return}
+ currentCust.stamps++;
+ renderStampCust();
+ if(currentCust.stamps>=5){toast('5/5! FREE coffee ka reward ready ho gaya — VITANZA5')}
+ else{toast('Stamp de diya! Ab '+currentCust.stamps+'/5 ho gaye.')}
+});
+
+renderOrders();
+if(isLoggedIn()){showApp()}
+</script>
+</body>
+</html>
